@@ -30,6 +30,11 @@ COMMON_PACKAGES=(
     ms-core-verdana-fonts
     nano
     powertop
+    # OpenPGP incl. post-quantum (RFC 9980); gpg 2.4 has none
+    sequoia-chameleon-gnupg
+    sequoia-policy-config
+    sequoia-sq
+    sequoia-sqv
     tailscale
 )
 
