@@ -51,6 +51,16 @@ dnf5 config-manager addrepo --id=claude-desktop-unofficial \
   --set=gpgkey=https://pkg.claude-desktop-debian.dev/KEY.gpg \
   --set=gpgcheck=1 --set=repo_gpgcheck=1
 
+# https://keybase.io/docs/the_app/install_linux
+# The package's %post writes its own keybase.repo (plain-http baseurl) unless
+# /etc/default/keybase already exists; an empty one is the documented opt-out.
+dnf5 config-manager addrepo --id=keybase \
+  --set=name=Keybase \
+  --set=baseurl=https://prerelease.keybase.io/rpm/x86_64 \
+  --set=gpgkey=https://keybase.io/docs/server_security/code_signing_key.asc \
+  --set=gpgcheck=1
+touch /etc/default/keybase
+
 # https://grafana.com/docs/alloy/latest/set-up/install/linux/
 # Alloy ships disabled; openvox-control's profile::alloy configures and
 # enables it on the nodes that have a Grafana Cloud token.
@@ -74,6 +84,9 @@ DESKTOP_PACKAGES=(
     # LLM CLI + desktop app
     claude-code
     claude-desktop-unofficial
+
+    # Keybase client, KBFS and GUI (prerelease.keybase.io)
+    keybase
 
     # GUI apps pulled off Flathub: thin RPMs over Qt/KDE/GTK libs already in the image
     calibre
@@ -203,6 +216,14 @@ dnf -y install --skip-unavailable --enable-repo=terra \
     "${DESKTOP_TERRA_PACKAGES[@]}" "${DESKTOP_TERRA_PACKAGES_OPTIONAL[@]}"
 
 systemctl enable "${DESKTOP_SYSTEMCTL[@]}"
+
+# keybase's %post queues its repo-fixing cron script with `at`; the job and
+# the script would rewrite the image's keybase.repo to plain http on hosts.
+rm -f /etc/cron.daily/keybase /var/spool/at/a*
+# The /keybase redirector mount needs both; %post sets them up but ignores its
+# own failures.
+test -u /usr/bin/keybase-redirector
+test -d /keybase
 
 # Fails the build if the binary does not run (or "alloy" resolved to some
 # other package).
