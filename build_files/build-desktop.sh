@@ -189,15 +189,18 @@ DESKTOP_TERRA_PACKAGES=(
     protonplus
 
     # Fan control (terra) — same pair bazzite's ujust install-coolercontrol
-    # layers. coolercontrol (GUI) hard-requires coolercontrold (daemon).
-    coolercontrol
+    # layers. The daemon serves its own web UI; the GUI is optional below.
+    coolercontrold
     liquidctl
 )
 
 # Installed the same way but not verified: Fedora's shfmt is orphaned and
-# missing from F45.
+# missing from F45. terra's coolercontrol GUI can need a newer Qt than the
+# versionlocked base (5.2.0 wants Qt 6.12), so --skip-broken drops it until
+# the base catches up.
 DESKTOP_TERRA_PACKAGES_OPTIONAL=(
     shfmt
+    coolercontrol
 )
 
 # Services I like to be sure are set up
@@ -212,7 +215,7 @@ DESKTOP_SYSTEMCTL=(
 )
 
 dnf -y install --skip-unavailable "${DESKTOP_PACKAGES[@]}"
-dnf -y install --skip-unavailable --enable-repo=terra \
+dnf -y install --skip-unavailable --skip-broken --enable-repo=terra \
     "${DESKTOP_TERRA_PACKAGES[@]}" "${DESKTOP_TERRA_PACKAGES_OPTIONAL[@]}"
 
 systemctl enable "${DESKTOP_SYSTEMCTL[@]}"
