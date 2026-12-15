@@ -184,7 +184,6 @@ DESKTOP_TERRA_PACKAGES=(
 
     # GUI apps pulled off Flathub (terra). lact needs a root daemon with direct
     # GPU access, which the Flatpak can only approximate.
-    kontainer
     lact
     protonplus
 
@@ -201,6 +200,7 @@ DESKTOP_TERRA_PACKAGES=(
 DESKTOP_TERRA_PACKAGES_OPTIONAL=(
     shfmt
     coolercontrol
+    kontainer # terra build lags base Qt bumps (needs Qt private API)
 )
 
 # Services I like to be sure are set up
