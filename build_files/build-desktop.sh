@@ -181,6 +181,7 @@ DESKTOP_TERRA_PACKAGES=(
 
     # Website thingy
     hugo
+    sass # terra; Dart Sass, hugo >= 0.170 needs it on PATH
 
     # GUI apps pulled off Flathub (terra). lact needs a root daemon with direct
     # GPU access, which the Flatpak can only approximate.
