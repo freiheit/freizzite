@@ -8,6 +8,18 @@
   dependencyDashboard: {
     autoclose: true,
   },
+  customManagers: [
+    {
+      // Release tarballs pinned by tag + sha256 in the build scripts.
+      customType: 'regex',
+      managerFilePatterns: [
+        '/^build_files/.+\\.sh$/',
+      ],
+      matchStrings: [
+        '# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\n\\w+_VERSION=(?<currentValue>\\S+)\\n\\w+_SHA256=(?<currentDigest>[a-f0-9]{64})',
+      ],
+    },
+  ],
   packageRules: [
     {
       abandonmentThreshold: '5 years',
@@ -37,6 +49,16 @@
         'minor',
         'patch',
         'digest',
+      ],
+    },
+    {
+      automerge: true,
+      matchPackageNames: [
+        'mtkennerly/ludusavi',
+      ],
+      matchUpdateTypes: [
+        'minor',
+        'patch',
       ],
     },
     {

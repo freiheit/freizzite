@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily backup of all game saves, for games the watcher misses
+
+[Timer]
+OnCalendar=daily
+RandomizedDelaySec=1h
+Persistent=true
+
+[Install]
+WantedBy=timers.target

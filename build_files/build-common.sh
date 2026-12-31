@@ -23,6 +23,8 @@ COMMON_PACKAGES=(
     google-android-emoji-fonts
     google-roboto-fonts
     htop
+    irori # terra; game launcher
+    irori-sign-in # terra; store sign-in window, otherwise it uses the browser
     joe
     jupp
     keychain # 3.0.4-4+ gates /etc/profile.d/keychain.sh on ~/.keychainrc (rhbz#2529776)
@@ -120,6 +122,24 @@ tar -xzf /tmp/g10k.tar.gz -C /usr/bin g10k
 chmod 0755 /usr/bin/g10k
 rm -f /tmp/g10k.tar.gz
 /usr/bin/g10k -version
+
+# Ludusavi: game save backups. The Flatpak's sandbox hides host processes, so
+# it cannot back up when a game exits, and no repo we use has an RPM. Desktop
+# file, icon and user units ship in system_files. Renovate bumps both lines
+# and automerges.
+# renovate: datasource=github-release-attachments depName=mtkennerly/ludusavi
+LUDUSAVI_VERSION=v0.32.2
+LUDUSAVI_SHA256=a0aa0059d035581fefbf693e31482fe0613a22445aa3d4b3caf65c7166271be7
+curl -fsSL -o /tmp/ludusavi.tar.gz \
+    "https://github.com/mtkennerly/ludusavi/releases/download/${LUDUSAVI_VERSION}/ludusavi-${LUDUSAVI_VERSION}-linux.tar.gz"
+echo "${LUDUSAVI_SHA256}  /tmp/ludusavi.tar.gz" | sha256sum -c -
+tar -xzf /tmp/ludusavi.tar.gz -C /usr/bin --no-same-owner ludusavi
+chmod 0755 /usr/bin/ludusavi
+rm -f /tmp/ludusavi.tar.gz
+/usr/bin/ludusavi --version
+
+# Both do nothing for a user who has never opened Ludusavi.
+systemctl --global enable ludusavi-watch.service ludusavi-backup.timer
 
 # Fail the build if any requested package didn't actually get installed
 verify_packages_installed "${COMMON_PACKAGES[@]}" openvox-agent

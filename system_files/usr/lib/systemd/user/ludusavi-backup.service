@@ -1,0 +1,11 @@
+[Unit]
+Description=Back up all game saves (Ludusavi)
+# Opening Ludusavi once creates this file; until then, do nothing.
+ConditionPathExists=%E/ludusavi/config.yaml
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/ludusavi --try-manifest-update backup --force
+TimeoutStartSec=1h
+Nice=10
+IOSchedulingClass=idle

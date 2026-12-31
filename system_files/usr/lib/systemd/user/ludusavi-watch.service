@@ -1,0 +1,13 @@
+[Unit]
+Description=Back up game saves when a game exits (Ludusavi)
+# Opening Ludusavi once creates this file; until then, do nothing.
+ConditionPathExists=%E/ludusavi/config.yaml
+
+[Service]
+ExecStart=/usr/bin/ludusavi --try-manifest-update watch
+Restart=on-failure
+RestartSec=5min
+Nice=10
+
+[Install]
+WantedBy=default.target
