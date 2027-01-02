@@ -114,11 +114,10 @@ DESKTOP_PACKAGES=(
     alloy
 
     # YubiKey: SSH CA signing over PKCS#11, and yubikey-agent (built below).
-    # ykpers and the two yubikey-*-gui/-qt tools are end-of-life upstream.
     opensc
     pcsc-lite-devel # builds yubikey-agent
     pinentry-qt     # its PIN prompt
-    yubico-piv-tool # libykcs11; unlike opensc it can sign with retired slots
+    yubico-piv-tool # libykcs11, signs with retired PIV slots
     yubikey-manager
 )
 
