@@ -112,6 +112,14 @@ DESKTOP_PACKAGES=(
 
     # Grafana Cloud metrics/journal agent (rpm.grafana.com)
     alloy
+
+    # YubiKey: SSH CA signing over PKCS#11, and yubikey-agent (built below).
+    # ykpers and the two yubikey-*-gui/-qt tools are end-of-life upstream.
+    opensc
+    pcsc-lite-devel # builds yubikey-agent
+    pinentry-qt     # its PIN prompt
+    yubico-piv-tool # libykcs11; unlike opensc it can sign with retired slots
+    yubikey-manager
 )
 
 DESKTOP_TERRA_PACKAGES=(
@@ -232,6 +240,17 @@ test -d /keybase
 # Fails the build if the binary does not run (or "alloy" resolved to some
 # other package).
 /usr/bin/alloy --version
+
+# yubikey-agent: no repo we use packages it, so build the pinned release.
+# Go checks the source against sum.golang.org. The user unit ships in
+# system_files, not enabled.
+# renovate: datasource=go depName=filippo.io/yubikey-agent
+YUBIKEY_AGENT_VERSION=v0.2.0
+HOME=/tmp GOPATH=/tmp/go GOBIN=/usr/bin GOTOOLCHAIN=local \
+    GOPROXY=https://proxy.golang.org GOSUMDB=sum.golang.org \
+    go install -trimpath "filippo.io/yubikey-agent@${YUBIKEY_AGENT_VERSION}"
+# Loads libpcsclite, so this fails the build if the binary does not run.
+/usr/bin/yubikey-agent -h
 
 # alloy's RPM scriptlet runs useradd instead of shipping sysusers.d. A host's
 # /etc/passwd is already locally modified, so the 3-way /etc merge keeps the
