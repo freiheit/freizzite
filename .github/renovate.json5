@@ -10,13 +10,15 @@
   },
   customManagers: [
     {
-      // Release tarballs pinned by tag + sha256 in the build scripts.
+      // Versions pinned in the build scripts; release tarballs by tag + sha256.
       customType: 'regex',
       managerFilePatterns: [
         '/^build_files/.+\\.sh$/',
       ],
       matchStrings: [
         '# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\n\\w+_VERSION=(?<currentValue>\\S+)\\n\\w+_SHA256=(?<currentDigest>[a-f0-9]{64})',
+        // Go modules need no hash: the build checks them against sum.golang.org.
+        '# renovate: datasource=(?<datasource>go) depName=(?<depName>\\S+)\\n\\w+_VERSION=(?<currentValue>\\S+)',
       ],
     },
   ],
